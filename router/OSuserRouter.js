@@ -1,24 +1,36 @@
-// const express = require('express');
-// const OSuser_router = express();
+const express = require('express');
+const OSuser_router = express();
+require('dotenv').config();
 
-// require('dotenv').config();
+const bodyParser = require('body-parser');
 
-// const bodyParser = require('body-parser');
-// OSuser_router.use(bodyParser.json());
-// OSuser_router.use(bodyParser.urlencoded({ extended: true}));
+OSuser_router.use(bodyParser.json());
+OSuser_router.use(bodyParser.urlencoded({ extended: true}));
 
-// const session = require('express-session');
+const session = require('express-session');
 
-// OSuser_router.set('view engine', 'ejs');
-// OSuser_router.set('views', './views');
+OSuser_router.set('view engine', 'ejs');
+OSuser_router.set('views', './views');
 
-// OSuser_router.use(express.static('public'));
+// const multer = require('multer');
+// const path = require('path');
+OSuser_router.use(express.static('public'));
 
-// OSuser_router.use(session({s
-//     secret: SessionSecret,
-//     resave: false,
-//     saveUninitialized: true,
-//     cookie: { secure: true}
-// }));
+const sessionSecretKey = process.env.SESSION_SECRET_KEY;
 
-// const OSuserController = require("../controller/OSuserController");
+OSuser_router.use(session({
+    secret: sessionSecretKey,
+    resave: false,
+    saveUninitialized: true,
+    cookie: { secure: true}
+}))
+
+const OSusercontroller = require("../controller/OSuserController");
+
+OSuser_router.get('/login',OSusercontroller.loginloader);
+
+OSuser_router.post('/login',OSusercontroller.verifylogin);
+
+OSuser_router.get('/profile',OSusercontroller.profile)
+
+module.exports = OSuser_router;

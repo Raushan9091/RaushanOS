@@ -5,6 +5,8 @@ require('dotenv').config();
 const mongoose = require('mongoose');
 
 const OSrouter = require("./router/OSrouter");
+const OSuserrouter = require("./router/OSuserRouter");
+
 const isOSexisNot = require("./middleware/OSexit");
 
 app.use(express.static('public'));
@@ -24,6 +26,7 @@ db.once('open', () => {
 
 app.use(isOSexisNot.isOSexistorNot)
 app.use('/', OSrouter)
+app.use('/', OSuserrouter);
 
 app.get('/', (req, res) => {
     res.send('Hello, Raushan Welcome To OS!');

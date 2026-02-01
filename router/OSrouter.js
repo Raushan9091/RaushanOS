@@ -28,8 +28,10 @@ const uplode = multer({storage: storage});
 
 const OScontroller = require("../controller/OScontroller")
 
-OS_router.get('/login',OScontroller.login);
-
 OS_router.get('/registration',OScontroller.registration);
+
+OS_router.post('/registration',uplode.single('name'),OScontroller.registrationSave);
+
+OS_router.get('/dashboard',OScontroller.dashboard);
 
 module.exports = OS_router
